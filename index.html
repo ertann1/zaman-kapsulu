@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaman Kapsülü — Geleceğe Mektup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Dijital &amp; Fiziksel Zaman Kapsülü</span>
+      <h1>Geleceğe Bir Mektup Bırak</h1>
+      <p>Bugünkü duygularını mühürle; seçtiğin tarihte ister dijital ister gerçek bir mektup olarak ulaştırılsın.</p>
+    </header>
+
+    <section id="auth-section" class="card">
+      <h2>Hesabına Giriş Yap veya Kayıt Ol</h2>
+      <p id="auth-status" class="muted">Kapsüllerini yalnızca sen görebilirsin. Devam etmek için giriş yap.</p>
+
+      <form id="auth-form" class="mt-12">
+        <div class="grid-2">
+          <div class="field">
+            <label for="auth-email">E-posta Adresi</label>
+            <input type="email" id="auth-email" name="authEmail" placeholder="ornek@mail.com" required />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Şifre (En az 6 karakter)</label>
+            <input type="password" id="auth-password" name="authPassword" minlength="6" placeholder="••••••••" required />
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <button type="submit" id="login-btn" class="btn-primary">Giriş Yap</button>
+          <button type="button" id="signup-btn" class="btn-secondary mt-12">Kayıt Ol</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="app-content" class="hidden">
+      <div class="card mt-24">
+        <div class="capsule-meta">
+          <span id="user-info">Giriş yapıldı</span>
+          <button type="button" id="logout-btn" class="btn-secondary">Çıkış Yap</button>
+        </div>
+      </div>
+
+      <form id="capsule-form" class="card mt-24">
+        <div class="grid-2">
+          <div class="field">
+            <label for="sender-name">Gönderen Adı</label>
+            <input type="text" id="sender-name" name="senderName" placeholder="Örn: Mert" required />
+          </div>
+
+          <div class="field">
+            <label for="delivery-date">Teslim Tarihi</label>
+            <input type="date" id="delivery-date" name="deliveryDate" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="channel">Teslim Kanalı</label>
+          <select id="channel" name="channel" required>
+            <option value="email">E-posta</option>
+            <option value="sms">SMS Mesajı</option>
+            <option value="call">Sesli Arama (Ses Kaydı / Mesaj)</option>
+            <option value="physical">Gerçek Fiziksel Mektup (Kargo / Posta)</option>
+          </select>
+        </div>
+
+        <div class="field" id="digital-target-group">
+          <label for="digital-target" id="digital-target-label">Alıcı E-posta Adresi</label>
+          <input type="text" id="digital-target" name="digitalTarget" placeholder="ornek@mail.com" required />
+        </div>
+
+        <div class="field hidden" id="physical-address-group">
+          <label for="shipping-address">Açık Teslimat Adresi (İl / İlçe / Mahalle / Kapı No)</label>
+          <textarea id="shipping-address" name="shippingAddress" rows="3" placeholder="Mektubun teslim edileceği açık adresi yaz..."></textarea>
+
+          <div class="grid-2 mt-12">
+            <div>
+              <label for="paper-style">Kağıt &amp; Zarf Seçimi</label>
+              <select id="paper-style" name="paperStyle">
+                <option value="kraft">Kraft Kağıt &amp; Doğal Zarf</option>
+                <option value="parchment">Eskitme Parşömen &amp; Bordo Mühür</option>
+                <option value="classic">Klasik Krem Kağıt &amp; Altın Mühür</option>
+              </select>
+            </div>
+            <div>
+              <label for="qr-note">QR Kod Anı Notu (İsteğe Bağlı)</label>
+              <input type="text" id="qr-note" name="qrNote" placeholder="Ses veya video linki / notu" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Mektup Metni</label>
+          <textarea id="message" name="message" rows="6" placeholder="2 yıl sonraki kendinize veya sevgilinize ne söylemek istersiniz?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Mektubu Mühürle</button>
+      </form>
+
+      <section class="card mt-24">
+        <h2>Planlanan Kapsüller</h2>
+        <div id="capsule-list" class="capsule-list">
+          <p class="muted">Henüz mühürlenmiş bir mektup yok.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
